@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: ramure-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_SSL
+        value: "true"
+      - key: ALLOWED_ORIGINS
+        value: https://avnastaran2-sudo.github.io
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_WEBHOOK_SECRET
+        sync: false
+      - key: TON_NETWORK
+        value: mainnet
+      - key: GRAM_JETTON_MASTER_ADDRESS
+        sync: false
