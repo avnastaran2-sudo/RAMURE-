@@ -24,3 +24,21 @@ TON Connect requires a deployed HTTPS manifest. The manifest URL is:
 `https://avnastaran2-sudo.github.io/RAMURE-/tonconnect-manifest.json`
 
 GRAM payments remain disabled until the official network and Jetton master contract address are independently verified. Never ask users for seed phrases or private keys.
+
+
+## Telegram Mini App listing flow
+
+The public catalog reads active rows from Supabase. New submissions are sent to the `telegram-market-api` Edge Function and remain `pending` until a configured Telegram administrator approves them. The function validates Telegram `initData` server-side; never trust `initDataUnsafe`.
+
+### Required Edge Function secrets
+
+In Supabase Dashboard → Project Settings → Edge Functions → Secrets, add:
+
+- `TELEGRAM_BOT_TOKEN`: the token for `@RAMUREBOT` from BotFather. Keep it private; never place it in GitHub or the browser.
+- `TELEGRAM_ADMIN_IDS`: comma-separated numeric Telegram user IDs authorized to approve/reject listings.
+
+Supabase provides `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` to Edge Functions. Do not add the service-role key to frontend code. After saving secrets, reopen the Mini App from Telegram.
+
+### Wallet and payment status
+
+TON Connect currently opens the wallet connection flow only; it does not submit transactions or transfer collectibles. Telegram Stars and TON are listing quote currencies only until checkout and settlement verification are implemented. GRAM remains disabled until its official jetton contract and network are verified. No seed phrase or private key is ever required.
