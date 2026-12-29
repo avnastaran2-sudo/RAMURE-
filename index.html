@@ -164,13 +164,109 @@ html[dir=rtl] .cat{text-align:right}
 }
 @media(max-width:360px){.listinggrid{grid-template-columns:1fr}.listingart{height:160px}.hero h1{font-size:36px}}
 
+
+/* RAMURE COLORVERSE — vivid marketplace direction */
+:root{--bg:#10101c;--panel:#1b1b2b;--panel2:#24243a;--white:#f8f6ff;--muted:#aaa8c2;--line:#34334c;--gold:#ffca70;--gold2:#ffe19b}
+html,body{background:#10101c}
+body{background:radial-gradient(ellipse at 12% 8%,#552b79 0,transparent 28%),radial-gradient(ellipse at 88% 25%,#174d69 0,transparent 30%),linear-gradient(145deg,#11101d,#17172a 55%,#101522);color:var(--white)}
+.shell{max-width:980px;padding:0 20px 116px}
+.top{border:0;padding:17px 0 14px}
+.mark{border-radius:16px;background:linear-gradient(135deg,#ff6d9d,#9c6cff 55%,#43d7d0);color:#fff;box-shadow:0 8px 28px #9b64ff40}
+.brandname{color:#fff;font-weight:800;letter-spacing:4px}
+.tag{color:#aaa5c9}
+.lang{background:#222238;border:1px solid #494568;color:#fff;border-radius:14px}
+.hero{padding:42px 0 32px;text-align:center;border:0}
+.hero:after{color:#fff08}
+.hero .eyebrow{display:inline-block;padding:8px 14px;border:1px solid #9a72ff66;border-radius:99px;background:#8b5cf622;color:#d9c7ff;letter-spacing:2px}
+.hero h1{font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:clamp(38px,7vw,65px);font-weight:850;letter-spacing:1px}
+.hero h1 span{background:linear-gradient(90deg,#ff8cb4,#b79aff,#65e6df);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#c3c0d8;font-size:13px}
+.sectionhead{margin:22px 0 14px}
+.sectionhead h2{font-size:18px;font-weight:750}
+.sectionhead small{color:#aaa3ca}
+.categories{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.cat{min-width:0;min-height:145px;border:1px solid transparent;border-radius:21px;padding:17px 14px;text-align:center;background:linear-gradient(145deg,#27253e,#1b1b30);box-shadow:0 10px 24px #0002;transition:.22s}
+.cat:nth-child(1){background:linear-gradient(145deg,#ff7caa,#b84c91);color:#fff}
+.cat:nth-child(2){background:linear-gradient(145deg,#8e7bff,#5549bd);color:#fff}
+.cat:nth-child(3){background:linear-gradient(145deg,#55d9d0,#208f9e);color:#092a37}
+.cat:nth-child(4){background:linear-gradient(145deg,#ffbd68,#e87947);color:#442313}
+.cat:nth-child(5){background:linear-gradient(145deg,#a8e27b,#4eae83);color:#173b2c}
+.cat .symbol{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 13px;border-radius:16px;background:#ffffff30;color:inherit;font-size:25px}
+.cat strong{font-size:13px;font-weight:800}
+.cat small{font-size:8px;color:inherit;opacity:.78;text-align:center;letter-spacing:1px}
+.cat:hover,.cat.active{transform:translateY(-5px) scale(1.015);border-color:#fff;filter:saturate(1.15);box-shadow:0 14px 28px #0003}
+.market{margin:34px 0 0;padding:0}
+.marketbar h2{font-weight:800}
+.searchbox,.filter{background:#24243a;border:1px solid #454363;border-radius:15px;color:#fff}
+.searchbox span{color:#ff9abd}
+.searchbox input{color:#fff}
+.searchbox input::placeholder{color:#aaa7c3}
+.listinggrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.listing{border:1px solid #3d3a5b;border-radius:20px;background:linear-gradient(150deg,#28263f,#1a1b30);box-shadow:0 12px 28px #0002}
+.listingart{height:170px;border:0;background:radial-gradient(circle at 30% 25%,#ff91b633,transparent 36%),linear-gradient(135deg,#48376d,#242f59 55%,#17616a)}
+.listing:nth-child(4n+2) .listingart{background:radial-gradient(circle at 30% 25%,#ffe18b55,transparent 38%),linear-gradient(135deg,#87504f,#503b7c)}
+.listing:nth-child(4n+3) .listingart{background:radial-gradient(circle at 30% 25%,#75e9d755,transparent 38%),linear-gradient(135deg,#1d777c,#34436f)}
+.listing:nth-child(4n+4) .listingart{background:radial-gradient(circle at 30% 25%,#ffb96a55,transparent 38%),linear-gradient(135deg,#8d5a39,#523a72)}
+.listingart:before,.listingart:after{border-color:#ffffff30}
+.listingart .artmark{color:#fff;font-size:54px}
+.listingtag{color:#d5aaff}
+.listing h3{color:#fff}
+.listing p{color:#c0bdd4}
+.listingmeta{background:#ffffff0b;border-top:1px solid #ffffff12;color:#c5c1dc}
+.listingmeta strong{color:#8ce9dd}
+.empty{border:1px dashed #71639c;border-radius:22px;background:#24233a;padding:44px 20px}
+.emptyicon{color:#ff9abd}
+.empty h3{color:#fff;font-weight:750}
+.empty p{color:#c1bdd7}
+.sellbar{display:none}
+.notice{border:1px solid #4b456d;border-radius:18px;background:#24233a;color:#c6c2da}
+.notice b{color:#ffcf83}
+.adminitem{background:#292741;border-color:#49436b}
+.primary{background:linear-gradient(100deg,#ff8db1,#b58aff);color:#24152f;border:0;border-radius:14px;font-weight:800}
+.secondary{background:#30304b;color:#fff;border:1px solid #555174;border-radius:14px}
+.modalbox{background:#201f35;border:1px solid #7665a9;border-radius:22px}
+.modalbox h3{color:#ffca9b}
+.modalbox input,.modalbox textarea,.modalbox select{background:#141426;border:1px solid #484366;color:#fff;border-radius:12px}
+.modalbox label{color:#c5c0df}
+.bottomnav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:20;max-width:760px;margin:0 auto;padding:9px;display:flex;align-items:stretch;gap:6px;border:1px solid #ffffff25;border-radius:23px;background:linear-gradient(110deg,#24213beF,#172c3aef);backdrop-filter:blur(22px);box-shadow:0 14px 45px #05051099}
+.bottomnav button{flex:1;min-width:0;min-height:58px;border:1px solid transparent;border-radius:16px;background:transparent;color:#c7c3df;font-size:10px;font-weight:700;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:5px 2px;white-space:nowrap;transition:.2s}
+.bottomnav button span{font-size:21px;line-height:1;color:#bba5ff}
+.bottomnav button.active{background:linear-gradient(145deg,#ff86ad,#9f7aff);color:#24172e;box-shadow:0 6px 18px #a46bff40}
+.bottomnav button.active span{color:#fff}
+.bottomnav button[data-nav="sell"]{background:linear-gradient(145deg,#66e3d2,#55b7dc);color:#102d38}
+.bottomnav button[data-nav="sell"] span{color:#102d38}
+.bottomnav button[data-nav="wallet"]{background:linear-gradient(145deg,#ffd27b,#ff9e68);color:#492c20}
+.bottomnav button[data-nav="wallet"] span{color:#492c20}
+.toast{background:#292541;border:1px solid #9b7cdb;color:#fff;border-radius:16px}
+.footer{border-color:#ffffff18;color:#9e9ab8}
+.footer span:first-child{color:#ffb5c8}
+@media(max-width:700px){
+ .shell{padding:0 14px 112px}
+ .hero{padding:32px 0 25px}
+ .hero h1{font-size:42px}
+ .categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .cat{min-height:125px;padding:13px 8px}
+ .cat:nth-child(5){grid-column:span 2}
+ .cat .symbol{width:42px;height:42px;margin-bottom:9px}
+ .market{margin-top:27px}
+ .marketbar{display:block}
+ .markettools{display:flex}
+ .listinggrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .listingart{height:132px}
+ .bottomnav{left:7px;right:7px;bottom:calc(7px + env(safe-area-inset-bottom));padding:6px;gap:3px;border-radius:19px}
+ .bottomnav button{min-height:54px;font-size:9px;border-radius:13px}
+ .bottomnav button span{font-size:19px}
+ .footer{display:none}
+}
+@media(max-width:360px){.bottomnav button{font-size:8px}.bottomnav button span{font-size:17px}.cat{min-height:115px}}
+
 </style>
 </head>
 <body>
 <div class="shell">
 <header class="top">
  <div class="brand"><div class="mark">🦌</div><div><div class="brandname">RAMURE</div><div class="tag">THE COLLECTIBLES MARKET</div></div></div>
- <div class="actions"><select class="lang" id="lang" aria-label="Language"><option value="fa">فارسی</option><option value="en">English</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="tr">Türkçe</option></select><button class="wallet" id="wallet">اتصال کیف پول</button></div>
+ <div class="actions"><select class="lang" id="lang" aria-label="Language"><option value="fa">فارسی</option><option value="en">English</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="tr">Türkçe</option></select></div>
 </header>
 <main>
 <section class="hero"><div class="eyebrow" id="eyebrow">فراتر از یک کلکسیون</div><h1>RAMURE <span>MARKET</span></h1><p id="intro">بازار کلکسیون‌های دیجیتال؛ جایی برای کشف، خریدوفروش و نگهداری دارایی‌های کلکسیونی تلگرام.</p></section>
@@ -190,7 +286,7 @@ html[dir=rtl] .cat{text-align:right}
 <div class="sellbar"><button class="primary" id="openSell">＋ ثبت آگهی</button><button class="secondary" id="openAdmin">بررسی آگهی‌ها</button></div><div id="adminPanel" class="notice" style="display:none"><b>پنل مدیریت آگهی‌ها</b><div id="adminList" class="adminlist"></div></div>
 <div class="notice" id="notice"><b>نکته مهم:</b> این نسخه، رابط اولیه RAMURE است. برای خریدوفروش واقعی، نمایش موجودی، انتقال دارایی و پرداخت با TON / Stars / GRAM باید سرویس‌های بازار، کیف پول و بک‌اند متصل و آزمایش شوند.</div>
 </main>
-<nav class="bottomnav" aria-label="منوی اصلی"><button class="active" data-nav="market"><span>⌂</span>بازار</button><button data-nav="categories"><span>◇</span>دسته‌ها</button><button data-nav="sell"><span>＋</span>ثبت آگهی</button><button data-nav="profile"><span>♙</span>پروفایل</button></nav>
+<nav class="bottomnav" aria-label="منوی اصلی"><button class="active" data-nav="market"><span>⌂</span>بازار</button><button data-nav="categories"><span>✦</span>دسته‌ها</button><button data-nav="search"><span>⌕</span>جست‌وجو</button><button data-nav="sell"><span>＋</span>فروش</button><button id="wallet" data-nav="wallet"><span>◈</span>کیف پول</button><button data-nav="profile"><span>♙</span>من</button></nav>
 <footer class="footer"><span>🦌 RAMURE</span><span>MATTE BLACK · ANTIQUE GOLD</span><span>© 2026</span></footer>
 </div>
 <div class="toast" id="toast"></div>
@@ -290,7 +386,7 @@ async function loadListings(){
  }catch(error){document.getElementById('emptyTitle').textContent=t.error;document.getElementById('emptyText').textContent=t.desc;}
 }
 
-document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-nav]').forEach(x=>x.classList.toggle('active',x===b));if(b.dataset.nav==='sell')document.getElementById('openSell').click();if(b.dataset.nav==='categories')document.getElementById('categories').scrollIntoView({behavior:'smooth',block:'center'});if(b.dataset.nav==='market')window.scrollTo({top:0,behavior:'smooth'});if(b.dataset.nav==='profile'){const user=window.Telegram?.WebApp?.initDataUnsafe?.user;showToast(user?('حساب تلگرام · '+(user.username?'@'+user.username:user.first_name||'کاربر')):'پروفایل فقط داخل تلگرام در دسترس است.');}}));
+document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-nav]').forEach(x=>x.classList.toggle('active',x===b));if(b.dataset.nav==='sell')document.getElementById('openSell').click();if(b.dataset.nav==='categories')document.getElementById('categories').scrollIntoView({behavior:'smooth',block:'center'});if(b.dataset.nav==='search'){document.getElementById('searchListings').focus();document.getElementById('searchListings').scrollIntoView({behavior:'smooth',block:'center'});}if(b.dataset.nav==='market')window.scrollTo({top:0,behavior:'smooth'});if(b.dataset.nav==='profile'){const user=window.Telegram?.WebApp?.initDataUnsafe?.user;showToast(user?('حساب تلگرام · '+(user.username?'@'+user.username:user.first_name||'کاربر')):'پروفایل فقط داخل تلگرام در دسترس است.');}}));
 if(window.Telegram&&window.Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand();}
 setLang('fa');loadListings();
 </script>
