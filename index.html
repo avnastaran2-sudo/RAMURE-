@@ -399,17 +399,17 @@ async function loadListings(){
  listingRows=[];grid.innerHTML='';empty.style.display='block';
  document.getElementById('emptyTitle').textContent=t.loading;
  try{
-  const response=await fetch(SUPABASE_URL+'/rest/v1/listings?select=id,category,title,description,price_amount,price_currency,created_at,image_url&status=eq.active&category=eq.'+encodeURIComponent(current)+'&order=created_at.desc',{
+  const response=await fetch(SUPABASE_URL+'/rest/v1/listings?select=id,category,title,description,price_amount,price_currency,created_at&status=eq.active&category=eq.'+encodeURIComponent(current)+'&order=created_at.desc',{
    headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+SUPABASE_PUBLISHABLE_KEY}
   });
   if(!response.ok) throw new Error('Listings request failed');
   listingRows=await response.json();
   if(current==='gifts'){
    try{
-    const feed=await fetch('https://tggifts.com/data/floors-daily.csv',{headers:{'User-Agent':'RAMURE-Market/1.0'}});
+    const feed=await fetch('https://tggifts.com/data/floors-daily.csv');
     if(feed.ok){
      const lines=(await feed.text()).trim().split(/\\r?\\n/);
-     const rows=lines.slice(1).map(line=>{const p=line.split(',');return {date:p[0],slug:p[1],name:p[2],floor:p[3],sales:p[4]};}).filter(x=>x.name&&x.floor&&x.date===lines[lines.length-1].split(',')[0]);
+     const parsed=lines.slice(1).map(line=>{const p=line.split(',');return {date:p[0],slug:p[1],name:p[2],floor:p[3],sales:p[4]};}).filter(x=>x.name&&x.floor);const latestDate=parsed.reduce((m,x)=>x.date>m?x.date:m,'');const rows=parsed.filter(x=>x.date===latestDate);
      const latest=new Map();rows.forEach(x=>latest.set(x.slug,x));
      const floors=[...latest.values()].sort((a,b)=>Number(a.floor)-Number(b.floor)).slice(0,36);
      const remote=floors.map(x=>({id:'tg-'+x.slug,category:'gifts',title:x.name,description:'کف روزانه بازار Fragment · '+x.date+' · '+(x.sales?x.sales+' فروش ثبت‌شده':'بدون آمار فروش ثبت‌شده'),price_amount:x.floor,price_currency:'GRAM',source_label:'کف بازار · نه آگهی اختصاصی',image_url:null,market_floor:true}));
