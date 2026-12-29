@@ -408,7 +408,7 @@ async function loadListings(){
    try{
     const feed=await fetch('https://tggifts.com/data/floors-daily.csv');
     if(feed.ok){
-     const lines=(await feed.text()).trim().split(/\\r?\\n/);
+     const lines=(await feed.text()).trim().split(/\r?\n/);
      const parsed=lines.slice(1).map(line=>{const p=line.split(',');return {date:p[0],slug:p[1],name:p[2],floor:p[3],sales:p[4]};}).filter(x=>x.name&&x.floor);const latestDate=parsed.reduce((m,x)=>x.date>m?x.date:m,'');const rows=parsed.filter(x=>x.date===latestDate);
      const latest=new Map();rows.forEach(x=>latest.set(x.slug,x));
      const floors=[...latest.values()].sort((a,b)=>Number(a.floor)-Number(b.floor)).slice(0,36);
