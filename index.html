@@ -280,7 +280,7 @@ body{background:radial-gradient(ellipse at 12% 8%,#552b79 0,transparent 28%),rad
 <main>
 <section class="hero"><div class="eyebrow" id="eyebrow">فراتر از یک کلکسیون</div><h1>RAMURE <span>MARKET</span></h1><p id="intro">بازار کلکسیون‌های دیجیتال؛ جایی برای کشف، خریدوفروش و نگهداری دارایی‌های کلکسیونی تلگرام.</p></section>
 
-<section class="market"><div class="marketbar"><h2 id="marketTitle">هدیه‌ها</h2><div class="markettools"><label class="searchbox"><span>⌕</span><input id="searchListings" type="search" placeholder="جست‌وجو در بازار…" autocomplete="off"></label><select class="filter" id="sortSelect" aria-label="Sort"><option value="new">جدیدترین</option><option value="low">ارزان‌ترین</option><option value="high">گران‌ترین</option></select></div></div>
+<section class="market"><div class="marketbar"><h2 id="marketTitle">هدیه‌ها</h2><div class="markettools"><label class="searchbox"><span>⌕</span><input id="searchListings" type="search" placeholder="جست‌وجو در بازار…" autocomplete="off"></label><button class="filter" id="openTonFeed" type="button">TON · رویدادهای زنجیره</button><select class="filter" id="sortSelect" aria-label="Sort"><option value="new">جدیدترین</option><option value="low">ارزان‌ترین</option><option value="high">گران‌ترین</option></select></div></div>
  <div id="listingGrid" class="listinggrid"></div><div class="empty" id="emptyState"><div class="emptyicon">✧</div><h3 id="emptyTitle">بازار در حال آماده‌سازی است</h3><p id="emptyText">پس از اتصال منبع آگهی‌ها و تأیید مالکیت روی شبکه، آیتم‌های واقعی این دسته در این بخش نمایش داده می‌شوند. هیچ مورد نمایشی به‌عنوان NFT واقعی فروخته نمی‌شود.</p></div>
 </section>
 <div class="sellbar"><button class="primary" id="openSell">＋ ثبت آگهی</button><button class="secondary" id="openAdmin">بررسی آگهی‌ها</button></div><div id="adminPanel" class="notice" style="display:none"><b>پنل مدیریت آگهی‌ها</b><div id="adminList" class="adminlist"></div></div>
@@ -299,6 +299,12 @@ body{background:radial-gradient(ellipse at 12% 8%,#552b79 0,transparent 28%),rad
  <h2 style="color:#ffe19b;font-size:19px">جست‌وجو در RAMURE</h2>
  <label class="searchbox" style="display:flex"><span>⌕</span><input id="pageSearchInput" type="search" placeholder="نام یا شناسه را جست‌وجو کن…" autocomplete="off"></label>
  <div id="searchResults" class="listinggrid" style="margin-top:16px"></div>
+</section>
+
+<section id="tonPage" class="notice route-page" style="display:none;margin:24px 0;padding:18px">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 style="margin:0;color:#ffe19b">رویدادهای NFT روی TON</h2><button class="secondary" id="refreshTon" type="button">به‌روزرسانی</button></div>
+ <p style="font-size:11px;color:#c3c0d8;line-height:1.9">رویدادهای ثبت فروش و مزایده که در بلاک‌چین TON ثبت شده‌اند. این‌ها آگهی‌های فعال همه بازارها نیستند؛ وضعیت هر مورد باید در بازار مبدأ بررسی شود.</p>
+ <div id="tonEvents" style="display:grid;gap:10px;margin-top:14px"><div style="color:#aaa8c2">در حال دریافت رویدادها…</div></div>
 </section>
 <section id="sellPage" class="notice route-page" style="display:none;margin:24px 0;padding:24px">
  <div style="font-size:32px;margin-bottom:12px">＋</div><h2 style="margin:0 0 12px;color:#ffe19b">فروش دارایی</h2>
@@ -408,7 +414,7 @@ async function loadListings(){
 
 
 function showPage(name){
- const mainViews=['.hero','.market','#chatPage','#walletPage','#profilePage','#searchPage','#sellPage'];
+ const mainViews=['.hero','.market','#chatPage','#walletPage','#profilePage','#searchPage','#sellPage','#tonPage'];
  mainViews.forEach(sel=>{const el=document.querySelector(sel);if(el)el.style.display='none';});
  if(name==='market'){document.querySelector('.hero').style.display='block';document.querySelector('.market').style.display='block';loadListings();}
  if(name==='chat'){document.getElementById('chatPage').style.display='block';loadChat();}
@@ -420,6 +426,7 @@ function showPage(name){
  }
  if(name==='search'){document.getElementById('searchPage').style.display='block';renderSearchPage();setTimeout(()=>document.getElementById('pageSearchInput').focus(),80);}
  if(name==='sell')document.getElementById('sellPage').style.display='block';
+ if(name==='ton'){document.getElementById('tonPage').style.display='block';loadTonEvents();}
  window.scrollTo({top:0,behavior:'smooth'});
 }
 document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{
@@ -429,6 +436,10 @@ document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()
 document.getElementById('openSellPage').addEventListener('click',()=>document.getElementById('openSell').click());
 document.getElementById('walletConnectPage').addEventListener('click',()=>{if(tonUI)tonUI.openModal();else showToast((copy[lang.value]||copy.fa).toast);});
 document.getElementById('pageSearchInput').addEventListener('input',renderSearchPage);
+document.getElementById('openTonFeed').addEventListener('click',()=>showPage('ton'));
+document.getElementById('refreshTon').addEventListener('click',loadTonEvents);
+async function loadTonEvents(){const box=document.getElementById('tonEvents');box.textContent='در حال دریافت رویدادهای تأییدشده از TON…';try{const r=await fetch(SUPABASE_URL+'/functions/v1/telegram-market-api',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({action:'ton_events'})});const d=await r.json();if(!r.ok)throw new Error(d.error||'منبع TON فعلاً پاسخ نمی‌دهد');const rows=d.actions||[];if(!rows.length){box.textContent='در بازه اخیر رویداد فروش یا مزایده‌ای برنگشت.';return;}box.innerHTML=rows.map(a=>{const type=String(a.type||'');const label=type.includes('auction')?'ثبت/به‌روزرسانی مزایده NFT':'ثبت/به‌روزرسانی فروش NFT';const ts=Number(a.end_utime||a.now||0);const hash=a.trace_external_hash_norm||a.trace_external_hash||'';const url=hash?'https://tonviewer.com/transaction/'+encodeURIComponent(hash):'';return '<article class="adminitem"><strong>'+label+'</strong><p>نوع رویداد: '+safeText(type)+'<br>زمان: '+(ts?new Date(ts*1000).toLocaleString():'نامشخص')+'<br>شناسه: '+safeText(a.action_id||'—')+'</p>'+(url?'<a href="'+safeText(url)+'" target="_blank" rel="noopener" style="color:#9fe8df;font-size:11px">مشاهده تراکنش در TON Viewer ↗</a>':'')+'</article>';}).join('');}catch(e){box.textContent=e.message;}}
+
 function renderSearchPage(){
  const q=(document.getElementById('pageSearchInput').value||'').trim().toLocaleLowerCase();
  const rows=listingRows.filter(x=>(String(x.title||'')+' '+String(x.description||'')).toLocaleLowerCase().includes(q));
