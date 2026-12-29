@@ -140,7 +140,7 @@ html[dir=rtl] .cat{text-align:right}
 .bottomnav button span{font-size:17px;color:#b8a47c}
 .bottomnav button.active{background:#303237;color:#f0eee8}
 .bottomnav button.active span{color:#e0cca3}
-.catmini{flex:0 0 auto;border:1px solid #5b4b84;border-radius:12px;background:linear-gradient(135deg,#38305d,#22233e);color:#fff;padding:9px 12px;font-size:10px;font-weight:700}
+.catmini{flex:1 1 0;min-width:0;border:0;border-radius:13px;color:#fff;padding:11px 5px;font-size:10px;font-weight:800;white-space:nowrap;box-shadow:inset 0 1px #ffffff55,0 5px 13px #0003}.catmini:nth-child(1){background:linear-gradient(135deg,#ff78a8,#c63e91)}.catmini:nth-child(2){background:linear-gradient(135deg,#9c83ff,#5a48c8)}.catmini:nth-child(3){background:linear-gradient(135deg,#55ded0,#168d9e);color:#082e38}.catmini:nth-child(4){background:linear-gradient(135deg,#ffc66f,#e97848);color:#472313}
 @media(max-width:700px){
  .shell{padding:0 16px 80px}
  .top{padding:15px 0}
@@ -271,24 +271,35 @@ body{background:radial-gradient(ellipse at 12% 8%,#552b79 0,transparent 28%),rad
 </header>
 <main>
 <section class="hero"><div class="eyebrow" id="eyebrow">فراتر از یک کلکسیون</div><h1>RAMURE <span>MARKET</span></h1><p id="intro">بازار کلکسیون‌های دیجیتال؛ جایی برای کشف، خریدوفروش و نگهداری دارایی‌های کلکسیونی تلگرام.</p></section>
-<section>
- <div class="sectionhead"><h2 id="categoriesTitle">دسته‌بندی‌ها</h2><small>FIVE WORLDS</small></div>
- <div class="categories" id="categories">
-  <button class="cat active" data-cat="gifts"><span class="symbol">✧</span><strong data-fa="هدیه‌ها" data-en="Gifts" data-ru="Подарки" data-ar="الهدايا" data-tr="Hediyeler">هدیه‌ها</strong><small>GIFTS</small></button>
-  <button class="cat" data-cat="usernames"><span class="symbol">＠</span><strong data-fa="آیدی‌ها" data-en="Usernames" data-ru="Имена" data-ar="أسماء المستخدم" data-tr="Kullanıcı Adları">آیدی‌ها</strong><small>USERNAMES</small></button>
-  <button class="cat" data-cat="numbers"><span class="symbol">№</span><strong data-fa="شماره‌ها" data-en="Numbers" data-ru="Номера" data-ar="الأرقام" data-tr="Numaralar">شماره‌ها</strong><small>NUMBERS</small></button>
-  
-  <button class="cat" data-cat="nft"><span class="symbol">◇</span><strong data-fa="ان‌اف‌تی" data-en="NFT" data-ru="NFT" data-ar="NFT" data-tr="NFT">ان‌اف‌تی</strong><small>NON-FUNGIBLE TOKENS</small></button>
- </div>
-</section>
+
 <section class="market"><div class="marketbar"><h2 id="marketTitle">هدیه‌ها</h2><div class="markettools"><label class="searchbox"><span>⌕</span><input id="searchListings" type="search" placeholder="جست‌وجو در بازار…" autocomplete="off"></label><select class="filter" id="sortSelect" aria-label="Sort"><option value="new">جدیدترین</option><option value="low">ارزان‌ترین</option><option value="high">گران‌ترین</option></select></div></div>
  <div id="listingGrid" class="listinggrid"></div><div class="empty" id="emptyState"><div class="emptyicon">✧</div><h3 id="emptyTitle">بازار در حال آماده‌سازی است</h3><p id="emptyText">پس از اتصال منبع آگهی‌ها و تأیید مالکیت روی شبکه، آیتم‌های واقعی این دسته در این بخش نمایش داده می‌شوند. هیچ مورد نمایشی به‌عنوان NFT واقعی فروخته نمی‌شود.</p></div>
 </section>
 <div class="sellbar"><button class="primary" id="openSell">＋ ثبت آگهی</button><button class="secondary" id="openAdmin">بررسی آگهی‌ها</button></div><div id="adminPanel" class="notice" style="display:none"><b>پنل مدیریت آگهی‌ها</b><div id="adminList" class="adminlist"></div></div>
 <div class="notice" id="notice"><b>نکته مهم:</b> این نسخه، رابط اولیه RAMURE است. برای خریدوفروش واقعی، نمایش موجودی، انتقال دارایی و پرداخت با TON / Stars / GRAM باید سرویس‌های بازار، کیف پول و بک‌اند متصل و آزمایش شوند.</div>
+
+<section id="walletPage" class="notice route-page" style="display:none;margin:24px 0;padding:24px">
+ <div style="font-size:32px;margin-bottom:12px">◈</div><h2 style="margin:0 0 12px;color:#ffe19b">کیف پول RAMURE</h2>
+ <p style="color:#c3c0d8;line-height:2;font-size:13px">برای مدیریت دارایی‌های دیجیتال، کیف پول TON خودت رو متصل کن.</p>
+ <button class="primary" id="walletConnectPage" type="button">اتصال کیف پول</button>
+ <p style="font-size:11px;color:#aaa8c2;line-height:1.9">اتصال کیف پول به‌تنهایی به معنی فعال بودن خریدوفروش یا انتقال دارایی نیست.</p>
+</section>
+<section id="profilePage" class="notice route-page" style="display:none;margin:24px 0;padding:24px">
+ <div style="font-size:32px;margin-bottom:12px">♙</div><h2 style="margin:0 0 12px;color:#ffe19b">پروفایل من</h2><div id="profileDetails" style="color:#c3c0d8;line-height:2;font-size:13px"></div>
+</section>
+<section id="searchPage" class="route-page" style="display:none;margin:24px 0">
+ <h2 style="color:#ffe19b;font-size:19px">جست‌وجو در RAMURE</h2>
+ <label class="searchbox" style="display:flex"><span>⌕</span><input id="pageSearchInput" type="search" placeholder="نام یا شناسه را جست‌وجو کن…" autocomplete="off"></label>
+ <div id="searchResults" class="listinggrid" style="margin-top:16px"></div>
+</section>
+<section id="sellPage" class="notice route-page" style="display:none;margin:24px 0;padding:24px">
+ <div style="font-size:32px;margin-bottom:12px">＋</div><h2 style="margin:0 0 12px;color:#ffe19b">فروش دارایی</h2>
+ <p style="color:#c3c0d8;line-height:2;font-size:13px">برای ثبت دارایی در بازار RAMURE، فرم ثبت آگهی رو باز کن.</p>
+ <button class="primary" id="openSellPage" type="button">ثبت آگهی جدید</button>
+</section>
 </main>
-<nav class="bottomnav" aria-label="منوی اصلی"><button class="active" data-nav="market"><span>⌂</span>بازار</button><button data-nav="categories"><span>✦</span>دسته‌ها</button><button data-nav="search"><span>⌕</span>جست‌وجو</button><button data-nav="sell"><span>＋</span>فروش</button><button id="wallet" data-nav="wallet"><span>◈</span>کیف پول</button><button data-nav="profile"><span>♙</span>من</button><button data-nav="chat"><span>☏</span>چت</button></nav>
-<section id="chatPage" class="notice" style="display:none;margin:20px 0;padding:16px"><h2 style="margin:0;color:#ffe19b">گفت‌وگوی RAMURE</h2><div id="chatMessages" style="height:48vh;min-height:260px;overflow:auto;display:flex;flex-direction:column;gap:9px;padding:14px 2px"></div><form id="chatForm" style="display:flex;gap:8px"><input id="chatInput" maxlength="1000" required placeholder="پیامت رو بنویس…" style="flex:1;min-width:0;background:#24243a;color:white;border:1px solid #494568;border-radius:13px;padding:12px;font:inherit"><button class="primary" type="submit">ارسال</button></form></section><div id="categoryShortcuts" style="position:fixed;z-index:7;left:12px;right:12px;bottom:calc(68px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:7px;overflow-x:auto;padding:7px 8px;background:#19192beF;border:1px solid #494568;border-radius:15px;box-shadow:0 8px 24px #0005;scrollbar-width:none"><button class="catmini" data-shortcat="gifts">🎁 هدیه‌ها</button><button class="catmini" data-shortcat="usernames">＠ آیدی‌ها</button><button class="catmini" data-shortcat="numbers">№ شماره‌ها</button><button class="catmini" data-shortcat="nft">◇ ان‌اف‌تی</button></div><footer class="footer"><span>🦌 RAMURE</span><span>MATTE BLACK · ANTIQUE GOLD</span><span>© 2026</span></footer>
+<nav class="bottomnav" aria-label="منوی اصلی"><button class="active" data-nav="market"><span>⌂</span>بازار</button><button data-nav="search"><span>⌕</span>جست‌وجو</button><button data-nav="sell"><span>＋</span>فروش</button><button data-nav="wallet"><span>◈</span>کیف پول</button><button data-nav="profile"><span>♙</span>من</button><button data-nav="chat"><span>☏</span>چت</button></nav>
+<section id="chatPage" class="notice" style="display:none;margin:20px 0;padding:16px"><h2 style="margin:0;color:#ffe19b">گفت‌وگوی RAMURE</h2><div id="chatMessages" style="height:48vh;min-height:260px;overflow:auto;display:flex;flex-direction:column;gap:9px;padding:14px 2px"></div><form id="chatForm" style="display:flex;gap:8px"><input id="chatInput" maxlength="1000" required placeholder="پیامت رو بنویس…" style="flex:1;min-width:0;background:#24243a;color:white;border:1px solid #494568;border-radius:13px;padding:12px;font:inherit"><button class="primary" type="submit">ارسال</button></form></section><div id="categoryShortcuts" style="position:fixed;z-index:9;left:10px;right:10px;bottom:calc(78px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;gap:7px;overflow-x:auto;padding:7px;background:#17172beF;border:1px solid #62558b;border-radius:18px;box-shadow:0 8px 26px #0007;scrollbar-width:none"><button class="catmini" data-shortcat="gifts">🎁 هدیه‌ها</button><button class="catmini" data-shortcat="usernames">＠ آیدی‌ها</button><button class="catmini" data-shortcat="numbers">№ شماره‌ها</button><button class="catmini" data-shortcat="nft">◇ ان‌اف‌تی</button></div><footer class="footer"><span>🦌 RAMURE</span><span>MATTE BLACK · ANTIQUE GOLD</span><span>© 2026</span></footer>
 </div>
 <div class="toast" id="toast"></div>
 <div class="modal" id="sellModal" role="dialog" aria-modal="true" aria-labelledby="sellHeading">
@@ -319,8 +330,8 @@ function setLang(code){const t=copy[code]||copy.fa;document.documentElement.lang
 document.querySelectorAll('.cat').forEach(el=>el.addEventListener('click',()=>openCategory(el.dataset.cat)));document.querySelectorAll('[data-shortcat]').forEach(el=>el.addEventListener('click',()=>openCategory(el.dataset.shortcat)));function openCategory(cat){current=cat;document.getElementById('chatPage').style.display='none';document.getElementById('categoryShortcuts').style.display='flex';document.querySelector('.market').style.display='block';document.querySelector('.hero').style.display='block';document.querySelector('#categories').style.display='block';setLang(lang.value);loadListings();document.querySelector('.market').scrollIntoView({behavior:'smooth'});}
 lang.addEventListener('change',()=>{setLang(lang.value);loadListings()});
 let tonUI=null;
-try{if(window.TON_CONNECT_UI){tonUI=new TON_CONNECT_UI.TonConnectUI({manifestUrl:'https://avnastaran2-sudo.github.io/RAMURE-/tonconnect-manifest.json'});document.getElementById('wallet').addEventListener('click',()=>tonUI.openModal());}}catch(e){console.warn('TON Connect unavailable',e);}
-if(!tonUI){document.getElementById('wallet').addEventListener('click',()=>showToast((copy[lang.value]||copy.fa).toast));}
+try{if(window.TON_CONNECT_UI){tonUI=new TON_CONNECT_UI.TonConnectUI({manifestUrl:'https://avnastaran2-sudo.github.io/RAMURE-/tonconnect-manifest.json'});}}catch(e){console.warn('TON Connect unavailable',e);}
+if(!tonUI){}
 function showToast(message){const toast=document.getElementById('toast');toast.textContent=message;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),3000);}
 const modal=document.getElementById('sellModal');
 document.getElementById('openSell').addEventListener('click',()=>{if(!window.Telegram?.WebApp?.initData){showToast('برای ثبت آگهی، RAMURE را از داخل ربات تلگرام باز کن.');return;}modal.classList.add('open');});
@@ -387,10 +398,45 @@ async function loadListings(){
  }catch(error){document.getElementById('emptyTitle').textContent=t.error;document.getElementById('emptyText').textContent=t.desc;}
 }
 
-document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-nav]').forEach(x=>x.classList.toggle('active',x===b));if(b.dataset.nav==='sell')document.getElementById('openSell').click();if(b.dataset.nav==='categories')document.getElementById('categories').scrollIntoView({behavior:'smooth',block:'center'});if(b.dataset.nav==='search'){document.getElementById('searchListings').focus();document.getElementById('searchListings').scrollIntoView({behavior:'smooth',block:'center'});}if(b.dataset.nav==='market'){document.getElementById('chatPage').style.display='none';document.getElementById('categoryShortcuts').style.display='flex';document.querySelector('.market').style.display='block';document.querySelector('.hero').style.display='block';document.querySelector('#categories').style.display='block';window.scrollTo({top:0,behavior:'smooth'});}if(b.dataset.nav==='chat'){document.querySelector('.market').style.display='none';document.querySelector('.hero').style.display='none';document.querySelector('#categories').style.display='none';document.getElementById('categoryShortcuts').style.display='none';document.getElementById('chatPage').style.display='block';loadChat();}if(b.dataset.nav==='profile'){const user=window.Telegram?.WebApp?.initDataUnsafe?.user;showToast(user?('حساب تلگرام · '+(user.username?'@'+user.username:user.first_name||'کاربر')):'پروفایل فقط داخل تلگرام در دسترس است.');}}));
+
+function showPage(name){
+ const mainViews=['.hero','.market','#chatPage','#walletPage','#profilePage','#searchPage','#sellPage'];
+ mainViews.forEach(sel=>{const el=document.querySelector(sel);if(el)el.style.display='none';});
+ document.getElementById('categoryShortcuts').style.display='flex';
+ if(name==='market'){document.querySelector('.hero').style.display='block';document.querySelector('.market').style.display='block';loadListings();}
+ if(name==='chat'){document.getElementById('categoryShortcuts').style.display='none';document.getElementById('chatPage').style.display='block';loadChat();}
+ if(name==='wallet')document.getElementById('walletPage').style.display='block';
+ if(name==='profile'){
+  const user=window.Telegram?.WebApp?.initDataUnsafe?.user;
+  document.getElementById('profileDetails').textContent=user?('حساب تلگرام · '+(user.username?'@'+user.username:user.first_name||'کاربر')):'برای مشاهده پروفایل، مینی‌اپ را از داخل تلگرام باز کن.';
+  document.getElementById('profilePage').style.display='block';
+ }
+ if(name==='search'){document.getElementById('searchPage').style.display='block';renderSearchPage();setTimeout(()=>document.getElementById('pageSearchInput').focus(),80);}
+ if(name==='sell')document.getElementById('sellPage').style.display='block';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('[data-nav]').forEach(x=>x.classList.toggle('active',x===b));
+ showPage(b.dataset.nav);
+}));
+document.getElementById('openSellPage').addEventListener('click',()=>document.getElementById('openSell').click());
+document.getElementById('walletConnectPage').addEventListener('click',()=>{if(tonUI)tonUI.openModal();else showToast((copy[lang.value]||copy.fa).toast);});
+document.getElementById('pageSearchInput').addEventListener('input',renderSearchPage);
+function renderSearchPage(){
+ const q=(document.getElementById('pageSearchInput').value||'').trim().toLocaleLowerCase();
+ const rows=listingRows.filter(x=>(String(x.title||'')+' '+String(x.description||'')).toLocaleLowerCase().includes(q));
+ const grid=document.getElementById('searchResults');
+ grid.innerHTML=rows.map(item=>'<article class="listing"><div class="listingart"><span class="artmark">'+({gifts:'✧',usernames:'＠',numbers:'№',nft:'◇'}[item.category]||'✧')+'</span></div><div class="listingtag">'+safeText(categoryNames[item.category]||item.category)+'</div><h3>'+safeText(item.title)+'</h3><p>'+safeText(item.description||'')+'</p><div class="listingmeta"><span>قیمت</span><strong>'+safeText(formatPrice(item.price_amount,item.price_currency))+'</strong></div></article>').join('')||'<div class="empty" style="grid-column:1/-1">موردی برای نمایش پیدا نشد.</div>';
+}
+document.querySelectorAll('[data-shortcat]').forEach(el=>el.addEventListener('click',()=>{
+ current=el.dataset.shortcat;
+ document.querySelectorAll('[data-shortcat]').forEach(x=>x.style.outline=x===el?'2px solid #fff':'none');
+ showPage('market');
+ document.getElementById('marketTitle').textContent=(copy[lang.value]||copy.fa).titles[current];
+}));
 async function chatRequest(action,extra={}){const initData=window.Telegram?.WebApp?.initData;if(!initData)throw new Error('مینی‌اپ را از داخل تلگرام باز کن.');const r=await fetch('https://bkvenqytonxajcjyieqo.supabase.co/functions/v1/telegram-market-api',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({action,initData,...extra})});const d=await r.json();if(!r.ok)throw new Error(d.error||'خطا در ارتباط با چت');return d;}async function loadChat(){const box=document.getElementById('chatMessages');try{const rows=await chatRequest('chat_list');box.innerHTML=rows.map(m=>'<div style="background:#25243d;border:1px solid #494568;border-radius:13px;padding:9px 12px;max-width:92%"><b style="color:#ffcf86;font-size:11px">'+safeText(m.display_name)+'</b><div style="font-size:12px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere">'+safeText(m.message)+'</div><small style="font-size:9px;color:#aaa8c2">'+new Date(m.created_at).toLocaleString()+'</small></div>').join('')||'<div style="text-align:center;color:#aaa8c2;padding:35px 5px">هنوز پیامی ثبت نشده؛ اولین نفر باش.</div>';box.scrollTop=box.scrollHeight;}catch(e){box.textContent=e.message;}}document.getElementById('chatForm').addEventListener('submit',async e=>{e.preventDefault();const input=document.getElementById('chatInput'),btn=e.submitter,message=input.value.trim();if(!message)return;btn.disabled=true;try{await chatRequest('chat_send',{message});input.value='';await loadChat();}catch(err){showToast(err.message);}finally{btn.disabled=false;}});setInterval(()=>{if(document.getElementById('chatPage').style.display!=='none')loadChat();},5000);
 if(window.Telegram&&window.Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand();}
-setLang('fa');loadListings();
+setLang('fa');showPage('market');
 </script>
 </body>
 </html>
